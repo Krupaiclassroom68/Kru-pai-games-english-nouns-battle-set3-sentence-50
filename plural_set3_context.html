@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Kru Pai Classroom – Plural Nouns (Set 3, Context Choice)</title>
+<style>
+  :root{
+    --bg:#f7fbff;
+    --brand:#1e90ff; /* ฟ้า */
+    --accent:#ffd23f; /* เหลือง */
+    --ok:#22c55e;    /* เขียวเช็กถูก */
+    --bad:#ef4444;   /* แดงผิด */
+    --ink:#0f172a;   /* สีตัวอักษร */
+    --card:#ffffff;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;
+    background:linear-gradient(180deg,var(--bg),#e8f2ff 70%);
+    color:var(--ink);
+  }
+  .wrap{max-width:920px;margin:0 auto;padding:20px}
+  .title{
+    display:flex; align-items:center; gap:12px; justify-content:center; flex-wrap:wrap;
+    margin-top:10px;
+  }
+  .logo{
+    width:42px;height:42px; border-radius:12px;
+    background: radial-gradient(circle at 30% 30%, var(--accent), #ffb703);
+    display:grid;place-items:center; color:#000; font-weight:800;
+    box-shadow:0 6px 16px rgba(0,0,0,.12);
+  }
+  h1{font-size:clamp(22px,4vw,34px); margin:6px 0 0}
+  .subtitle{font-size:14px; opacity:.8; margin-top:2px}
+  .card{
+    background:var(--card); border-radius:18px; padding:20px;
+    box-shadow:0 10px 24px rgba(30,144,255,.12);
+    margin-top:16px;
+  }
+  .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  label{font-weight:600}
+  input[type="text"]{
+    flex:1; min-width:220px; padding:14px 16px; border:2px solid #cfe8ff; border-radius:12px;
+    font-size:18px; outline:none;
+  }
+  input[type="text"]:focus{border-color:var(--brand)}
+  .btn{
+    background:var(--brand); color:#fff; border:none; border-radius:14px;
+    padding:14px 18px; font-size:18px; font-weight:700; cursor:pointer;
+    box-shadow:0 8px 18px rgba(30,144,255,.25); transition:.15s transform ease;
+  }
+  .btn:hover{transform:translateY(-2px)}
+  .btn.secondary{background:#1118271a;color:#0f172a}
+  .topbar{
+    display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+    margin-bottom:12px
+  }
+  .pill{
+    background:#fff; border:1px solid #e5eefc; border-radius:999px; padding:8px 12px;
+    display:flex; align-items:center; gap:8px; font-weight:700;
+  }
+  .q{
+    font-size:clamp(18px,3.6vw,26px); font-weight:800; text-align:center; margin:8px 0 16px;
+  }
+  .blank{letter-spacing:2px}
+  .choices{display:grid; grid-template-columns:1fr; gap:12px;}
+  @media (min-width:600px){ .choices{grid-template-columns:1fr 1fr} }
+  .choice{
+    background:#fff; border:2px solid #cfe8ff; border-radius:16px; padding:12px 16px;
+    font-size:clamp(16px,3.2vw,22px); font-weight:800; text-align:center; cursor:pointer;
+    user-select:none; transition:.12s;
+  }
+  .choice:hover{border-color:var(--brand); box-shadow:0 6px 16px rgba(30,144,255,.12)}
+  .choice.bad{border-color:var(--bad); background:#fff5f5}
+  .choice.good{border-color:var(--ok); background:#f0fff6}
+  /* ✓/✕ ยักษ์ */
+  .mega-check, .mega-x{
+    position:fixed; inset:0; display:grid; place-items:center; pointer-events:none; z-index:50;
+    opacity:0; transform:scale(.6);
+    transition:opacity .18s ease, transform .18s ease;
+  }
+  .mega-check.show{opacity:1; transform:scale(1)}
+  .mega-x.show{opacity:1; transform:scale(1)}
+  .badge{
+    width:min(58vmin,360px); height:min(58vmin,360px);
+    border-radius:50%;
+    display:grid; place-items:center; color:#fff; font-size:min(18vmin,120px); font-weight:900;
+    background:radial-gradient(circle at 30% 30%, #34d399, var(--ok));
+    box-shadow:0 18px 80px rgba(34,197,94,.55), inset 0 0 30px rgba(255,255,255,.25);
+    border:8px solid #ffffffaa;
+  }
+  .mega-x .badge{
+    background:radial-gradient(circle at 30% 30%, #ff7b7b, var(--bad));
+    box-shadow:0 18px 80px rgba(239,68,68,.55), inset 0 0 30px rgba(255,255,255,.25);
+  }
+  @keyframes shake {
+    10%, 90% { transform: translateX(-2px); }
+    20%, 80% { transform: translateX(3px); }
+    30%, 50%, 70% { transform: translateX(-4px); }
+    40%, 60% { transform: translateX(4px); }
+  }
+  .choice.bad { animation: shake .35s linear; }
+  /* สรุปผล */
+  .score{
+    font-size:clamp(22px,5vw,36px); font-weight:900; text-align:center; margin:10px 0 4px
+  }
+  .score-sub{ text-align:center; opacity:.85; margin-bottom:16px}
+  .grid-2{display:grid; grid-template-columns:1fr; gap:12px}
+  @media (min-width:640px){ .grid-2{grid-template-columns:1fr 1fr} }
+  .stat{
+    background:#fff; border:2px solid #cfe8ff; border-radius:14px; padding:12px;
+    display:grid; gap:6px; text-align:center
+  }
+  .stat .big{font-size:28px; font-weight:900}
+  .watermark{
+    position:fixed; bottom:10px; right:12px; font-size:12px; opacity:.55; font-weight:700
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="title">
+    <div class="logo">KP</div>
+    <div>
+      <h1>Plural Nouns – ชุดที่ 3 (Context Choice)</h1>
+      <div class="subtitle">Kru Pai Classroom • เลือกคำให้เข้ากับประโยค • ไม่มีจับเวลา</div>
+    </div>
+  </div>
+
+  <!-- หน้าเริ่มเกม -->
+  <section id="screen-start" class="card">
+    <div class="row">
+      <label for="player">ใส่ชื่อผู้เล่น</label>
+      <input id="player" type="text" placeholder="เช่น Ploy, Mint, Boss" />
+      <button class="btn" id="btnStart">Start ▶</button>
+    </div>
+    <div style="margin-top:14px; font-size:14px; opacity:.8">
+      รูปแบบตัวเลือกมาตรฐาน: <b>คำนามที่ 1 (singular, plural) + คำนามที่ 2 (singular, plural)</b> เช่น <i>dog, dogs, snack, snacks</i>
+    </div>
+  </section>
+
+  <!-- เกม -->
+  <section id="screen-game" class="card" style="display:none">
+    <div class="topbar">
+      <div class="pill">Kru Pai Classroom</div>
+      <div class="pill">ผู้เล่น: <span id="who">-</span></div>
+      <div class="pill">ข้อที่ <b id="idx">1</b>/30</div>
+      <div class="pill">คะแนน: <b id="score">0</b></div>
+    </div>
+
+    <div class="q" id="qtext">The <span class="blank">.................</span> are barking loudly.</div>
+
+    <div class="choices">
+      <div class="choice" id="choiceA">A) dog</div>
+      <div class="choice" id="choiceB">B) dogs</div>
+      <div class="choice" id="choiceC">C) snack</div>
+      <div class="choice" id="choiceD">D) snacks</div>
+    </div>
+  </section>
+
+  <!-- หน้าสรุป -->
+  <section id="screen-end" class="card" style="display:none">
+    <div class="score">สรุปคะแนนของ <span id="nameEnd">-</span></div>
+    <div class="score-sub">Plural Nouns – ชุดที่ 3 (Context Choice)</div>
+
+    <div class="grid-2">
+      <div class="stat">
+        <div>คะแนนรวม</div>
+        <div class="big" id="finalScore">0 / 30</div>
+      </div>
+      <div class="stat">
+        <div>คิดเป็นร้อยละ</div>
+        <div class="big" id="finalPct">0%</div>
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-top:14px; font-weight:700" id="msg"></div>
+    <div style="display:flex; gap:8px; justify-content:center; margin-top:14px">
+      <button class="btn" id="btnRestart">กลับไปหน้าแรก</button>
+    </div>
+  </section>
+</div>
+
+<!-- ✓/✕ ยักษ์ -->
+<div class="mega-check" id="checkFx"><div class="badge">✓</div></div>
+<div class="mega-x" id="xFx"><div class="badge">✕</div></div>
+
+<div class="watermark">© Kru Pai Classroom</div>
+
+<script>
+const QUESTIONS = [
+  ["The ................. are barking loudly.", "dog","dogs","snack","snacks", 1],
+  ["The ................. is sleeping on the sofa.", "cat","cats","cake","cakes", 0],
+  ["The ................. are chirping in the tree.", "bird","birds","plane","planes", 1],
+  ["The ................. are playing football.", "boy","boys","chair","chairs", 1],
+  ["The ................. is red.", "pencil","pencils","apple","apples", 2],
+  ["The ................. are swimming in the pond.", "duck","ducks","flower","flowers", 1],
+  ["This ................. is very sharp.", "knife","knives","table","tables", 0],
+  ["The ................. is on the plate.", "chair","chairs","cake","cakes", 2],
+  ["Many ................. are on the ground.", "leaf","leaves","rock","rocks", 1],
+  ["The ................. is crying.", "child","children","toy","toys", 0],
+  ["Two ................. are brothers.", "man","men","bag","bags", 1],
+  ["The ................. is eating cheese.", "mouse","mice","cookie","cookies", 0],
+  ["My left ................. hurts.", "foot","feet","banana","bananas", 0],
+  ["Brush your ................. every night.", "tooth","teeth","candy","candies", 1],
+  ["That ................. is very sweet.", "woman","women","watermelon","watermelons", 2],
+  ["The ................. are swimming in the lake.", "goose","geese","car","cars", 1],
+  ["The ................. are ripe.", "hero","heroes","mango","mangoes", 3],
+  ["This ................. is dirty.", "tomato","tomatoes","dish","dishes", 2],
+  ["The ................. are in the lunch boxes.", "bus","buses","sandwich","sandwiches", 3],
+  ["The ................. is crying.", "baby","babies","toy","toys", 0],
+  ["We ate the ................. at the picnic.", "box","boxes","sandwich","sandwiches", 3],
+  ["This ................. is very sweet to eat.", "family","families","candy","candies", 2],
+  ["The ................. are delicious.", "dog","dogs","snack","snacks", 3],
+  ["This ................. is made of metal.", "potato","potatoes","spoon","spoons", 2],
+  ["The ................. are in the vase.", "lady","ladies","flower","flowers", 3],
+  ["The ................. are hanging on the wall.", "shelf","shelves","picture","pictures", 3],
+  ["The ................. is landing now.", "airplane","airplanes","bird","birds", 0],
+  ["The ................. is very tall.", "lion","lions","tree","trees", 2],
+  ["The ................. are yellow.", "monkey","monkeys","banana","bananas", 3],
+  ["The ................. is teaching English.", "teacher","teachers","desk","desks", 0]
+];
+
+/* ---------- อีลิเมนต์ ---------- */
+const elStart  = document.getElementById('screen-start');
+const elGame   = document.getElementById('screen-game');
+const elEnd    = document.getElementById('screen-end');
+const who      = document.getElementById('who');
+const nameEnd  = document.getElementById('nameEnd');
+const playerIn = document.getElementById('player');
+const btnStart = document.getElementById('btnStart');
+const btnRestart = document.getElementById('btnRestart');
+
+const qtext    = document.getElementById('qtext');
+let choiceA  = document.getElementById('choiceA');
+let choiceB  = document.getElementById('choiceB');
+let choiceC  = document.getElementById('choiceC');
+let choiceD  = document.getElementById('choiceD');
+const idxEl    = document.getElementById('idx');
+const scoreEl  = document.getElementById('score');
+
+const fxCheck  = document.getElementById('checkFx');
+const fxX      = document.getElementById('xFx');
+const finalScore = document.getElementById('finalScore');
+const finalPct   = document.getElementById('finalPct');
+const msg        = document.getElementById('msg');
+
+/* ---------- สถานะเกม ---------- */
+let i = 0;            // ดัชนีข้อ
+let score = 0;
+let playerName = "";
+
+/* ---------- ยูทิล ---------- */
+function show(el){ el.style.display='block' }
+function hide(el){ el.style.display='none' }
+function flash(el){ el.classList.add('show'); setTimeout(()=>el.classList.remove('show'), 600); }
+
+/* ---------- เริ่มเกม ---------- */
+btnStart.addEventListener('click', ()=>{
+  playerName = (playerIn.value || "").trim() || "Player";
+  who.textContent = playerName;
+  hide(elStart); show(elGame);
+  i = 0; score = 0; scoreEl.textContent = score;
+  render();
+});
+
+playerIn.addEventListener('keydown', e=>{
+  if(e.key === 'Enter'){ btnStart.click(); }
+});
+
+btnRestart.addEventListener('click', ()=>{
+  hide(elEnd); show(elStart);
+});
+
+/* ---------- แสดงข้อ ---------- */
+function render(){
+  if(i >= QUESTIONS.length){ return finish(); }
+  const [sentence, A, B, C, D, correct] = QUESTIONS[i];
+  idxEl.textContent = (i+1);
+  qtext.innerHTML = sentence.replace(".................", "<span class='blank'>.................</span>");
+
+  // reset choices
+  [choiceA, choiceB, choiceC, choiceD].forEach(btn=>{
+    btn.replaceWith(btn.cloneNode(true));
+  });
+  choiceA = document.getElementById('choiceA');
+  choiceB = document.getElementById('choiceB');
+  choiceC = document.getElementById('choiceC');
+  choiceD = document.getElementById('choiceD');
+  [choiceA, choiceB, choiceC, choiceD].forEach(btn=>btn.className='choice');
+
+  choiceA.textContent = `A) ${A}`;
+  choiceB.textContent = `B) ${B}`;
+  choiceC.textContent = `C) ${C}`;
+  choiceD.textContent = `D) ${D}`;
+
+  const handlers = [choiceA, choiceB, choiceC, choiceD];
+  handlers.forEach((btn, idx)=>{
+    btn.onclick = ()=> check(idx === correct, btn);
+  });
+}
+
+/* ---------- ตรวจคำตอบ ---------- */
+function check(isCorrect, btnEl){
+  if(isCorrect){
+    score++; scoreEl.textContent = score;
+    btnEl.classList.add('good');
+    flash(fxCheck);
+  }else{
+    btnEl.classList.add('bad');
+    flash(fxX);
+  }
+  setTimeout(()=>{ i++; render(); }, 420);
+}
+
+/* ---------- จบเกม ---------- */
+function finish(){
+  hide(elGame); show(elEnd);
+  nameEnd.textContent = playerName;
+  finalScore.textContent = `${score} / ${QUESTIONS.length}`;
+  const pct = Math.round(score / QUESTIONS.length * 100);
+  finalPct.textContent = `${pct}%`;
+  msg.textContent = pct >= 80 ? "สุดยอด! เข้าใจบริบทเก่งมาก 🌟" : "ดีมากแล้ว! ฝึกอีกนิด เก่งขึ้นแน่ 😊";
+}
+</script>
+</body>
+</html>
